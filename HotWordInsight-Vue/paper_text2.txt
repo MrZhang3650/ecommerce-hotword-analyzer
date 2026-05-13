@@ -1,0 +1,3058 @@
+﻿
+
+
+490220152400
+
+
+
+
+
+
+
+
+
+2026届本科毕业设计
+
+
+
+
+题目
+
+基于
+KMeans
+聚类算法的电
+商热词
+与商品关
+
+联分析系统设计与实现
+
+
+
+
+学院
+
+软件学院
+
+年级
+
+2022级 
+
+专业
+
+软件工程专业
+
+学号
+
+Z2024725648
+
+姓名
+
+张宸鸣
+
+指导教师
+
+
+李梁
+
+
+
+
+
+2026年5月
+
+
+
+
+
+摘 要
+
+随着互联网技术的飞速发展，大数据时代下的文本数据分析已成为企业决策和市场研究的重要依据。电
+商热词
+作为反映商品关联热点、用户关注度和市场趋势的核心要素，其有效分析对于商品推荐、商业智能等领域具有重要的应用价值。然而，传统的
+人工热词分析
+方法效率低下，难以处理海量数据，且无法
+揭示热词之间
+的潜在关联。因此，设计并实现一套功能完善、性能高效
+的热词洞察
+系统具有重要的理论意义和实际应用价值。
+
+因此，本系统设计并实现了一款基于
+KMeans
+聚类算法开发的电
+商热词
+洞察分析平台，通过
+对热词的
+热度值和关联商品数进行二维聚类分析，自动
+将热词划分
+为蓝海、红海、小众、死海四个战略象限，为电商运营人员提供直观、可落地的决策支持。
+
+本系统采用前后端分离的B/S架构，前端使用Vue3框架结合Element Plus组件库和可视化库构建交互界面，后端基于Spring Boot框架开发，数据持久
+化采用
+MySQL数据库。系统的核心功能包括数据上传与预览、
+KMeans
+聚类分析以及结果可视化展示等模块。在数据采集模块中，系统支持CSV和Excel两种格式的文件导入，能够自动识别文件类型并解析热词数据。在聚类分析引擎中，系统从原始数据中提取关联商品数（代表竞争强度）和热度值（代表市场机会）两个维度构建特征向量，通过
+KMeans
+算法以K值为4进行聚类。聚类完成后，系统将每个簇的质心坐标与全局特征均值进行比较，自动
+判定各簇的
+战略类型：高机会
+且低竞争的热词
+归为蓝海类型，建议运营人员优先投入；高机会但高竞争
+的热词归为
+红海类型，建议防守为主；
+低机会且低竞争的热词
+归为小众类型，建议低成本维持；
+低机会
+但高竞争
+的热词归为
+死海类型，建议果断放弃。
+
+在结果展示方面，系统提供了战略象限散点图、簇分布统计卡片和热词明细表格三种可视化形式。散点图以竞争强度为X轴、机会指数为Y轴，使用不同颜色区分四种战略类型，并以全局均值为基准绘制十字分界线，帮助用户直观理解每个热词所处的位置。热词明细表格支持按战略类型筛选和按热度值排序，点击某一行可展开查看该热词下的关联商品列表，实现了从热词分析到商品落地的完整链路。
+
+本系统的设计理念是将
+KMeans
+聚类算法与电商运营的实际决策场景深度融合，系统流程简洁明了，聚类结果具有高度的业务可解释性。相比传统的表格排序分析方式，系统能够自动发现热词之间的潜在分组规律，将复杂的数据分析过程简化为“上传、聚类、查看”三步操作，显著降低了数据驱动决策的门槛。测试结果表明，系统能够在不同规模的热词数据集上稳定运行，聚类结果符合电商市场的实际竞争格局，可为中小电商企业的选词选品决策提供有效的技术支持。系统界面简洁直观，操作流程清晰，适合非专业用户使用。
+
+
+
+关键词：
+KMeans
+聚类算法；电商热词挖掘；商品关联分析；数据预处理；数据可视化
+
+
+
+Abstract
+
+
+With the rapid development of Internet technology, text data analysis in the era of big data has become an important basis for enterprise decision-making and market research. As a core element reflecting product association hotspots, user attention, and market trends, the effective analysis of e-commerce hot words has important application value in the fields of product recommendation and business intelligence. However, traditional artificial hot word analysis methods are inefficient, difficult to process massive data, and cannot reveal potential correlations between hot words. Therefore, designing and implementing a complete and efficient hot word insight system has important theoretical significance and practical application value. 
+
+
+Therefore, this system designs and implements an e-commerce hot word insight analysis platform based on 
+KMeans
+ clustering algorithm, which automatically divides hot words into four strategic quadrants: blue ocean, red ocean, niche and dead sea through two-dimensional clustering analysis of the popularity value of hot words and the number of related products, providing intuitive and practical decision-making support for e-commerce operators. 
+
+
+The system adopts a B/S architecture with separation between the front and back ends, the front-end uses the Vue3 framework combined with the Element Plus component library and the visualization library to build an interactive interface, the back-end is developed based on the Spring Boot framework, and the MySQL database is used for data persistence. The core functions of the system include data upload and preview, 
+KMeans
+ cluster analysis, and result visualization modules. In the data collection module, the system supports file import in CSV and Excel formats, which can automatically identify file types and parse hot word data. In the clustering analysis engine, the system extracts the number of related products (representing the intensity of competition) and the popularity value (representing market opportunity) from the raw data to construct feature vectors, and clusters them with a K value of 4 through the 
+KMeans
+ algorithm. After the clustering is completed, the system compares the centroid coordinates of each cluster with the mean of the global features, and automatically determines the strategic type of each cluster: the hot words with high opportunity and low competition are classified as the blue ocean type, and it is recommended that operators give priority to investment; the hot words with high opportunity but high competition are classified as the red ocean type, and it is recommended to focus on defense; the hot words with low chance and low competition are classified as niche types, and it is recommended to maintain them at low cost; the hot words with low opportunity but high competition are classified as the Dead Sea type, and it is recommended to give up decisively. 
+
+
+In terms of result display, the system provides three visual forms: strategic quadrant scatter plot, cluster distribution statistics card, and hot word detail table. The scatter plot uses different colors to distinguish the four strategy types with competition intensity as the X axis and the opportunity index as the Y axis, and draws a cross dividing line based on the global mean to help users intuitively understand the position of each hot word. The hot word detail table supports filtering by strategy type and sorting by popularity value, and clicking on a certain row can expand and view the list of related products under the hot term, realizing a complete link from hot word analysis to product landing. 
+
+
+The design concept of this system is to deeply integrate the 
+KMeans
+ clustering algorithm with the actual decision-making scenarios of e-commerce operations, and the system process is simple and clear, and the clustering results have a high degree of business interpretability. Compared with the traditional table sorting analysis method, the system can automatically discover the potential grouping laws between hot words, simplify the complex data analysis process into a three-step operation of "uploading, clustering, and viewing", which significantly lowers the threshold for data-driven decision-making. The test results show that the system can run stably on hot word datasets of various scales, and the clustering results are in line with the actual competition pattern of the e-commerce market, which can provide effective technical support for the word selection decision of small and medium-sized e-commerce enterprises. The system interface is simple and intuitive, and the operation process is clear, making it suitable for non-professional users.
+
+
+
+Keywords: 
+KMeans
+ Clustering; E-commerce Hot Word Mining; Commodity Association Analysis; Data Preprocessing; Data Visualization
+
+
+
+目 录
+
+
+
+
+ TOC \o "1-2" \h \z \u 一、绪论 PAGEREF _Toc229431618 \h 1
+
+
+（一）研究背景 PAGEREF _Toc229431619 \h 1
+
+
+（二）国内外研究现状 PAGEREF _Toc229431620 \h 2
+
+
+（三）主要研究内容与方法 PAGEREF _Toc229431621 \h 3
+
+
+二、相关技术与开发工具介绍 PAGEREF _Toc229431622 \h 5
+
+
+（一）KMeans聚类算法 PAGEREF _Toc229431623 \h 5
+
+
+（二）系统开发相关技术[3] PAGEREF _Toc229431624 \h 6
+
+
+三、系统可行性与需求分析 PAGEREF _Toc229431625 \h 7
+
+
+（一）需求分析 PAGEREF _Toc229431626 \h 7
+
+
+（二）可行性分析 PAGEREF _Toc229431627 \h 11
+
+
+（三）数据流程分析 PAGEREF _Toc229431628 \h 12
+
+
+四、系统总体设计 PAGEREF _Toc229431629 \h 13
+
+
+（一） 系统总体功能设计 PAGEREF _Toc229431630 \h 13
+
+
+（二） 用户功能模块设计 PAGEREF _Toc229431631 \h 15
+
+
+（三） 管理员功能模块设计 PAGEREF _Toc229431632 \h 16
+
+
+（四） 数据库概念设计 PAGEREF _Toc229431633 \h 17
+
+
+五、系统详细设计 PAGEREF _Toc229431634 \h 18
+
+
+（一） 热词系统后端实现设计 PAGEREF _Toc229431635 \h 18
+
+
+（二） 功能模块界面设计 PAGEREF _Toc229431636 \h 18
+
+
+（三） 数据库表设计 PAGEREF _Toc229431637 \h 21
+
+
+（四） 功能模块设计时序图 PAGEREF _Toc229431638 \h 22
+
+
+六、系统实现 PAGEREF _Toc229431639 \h 24
+
+
+（一） 数据库实现 PAGEREF _Toc229431640 \h 24
+
+
+（二） 管理员功能模块的实现 PAGEREF _Toc229431641 \h 26
+
+
+（三） 用户功能模块的实现 PAGEREF _Toc229431642 \h 30
+
+
+（四） KMeans聚类算法的实现 PAGEREF _Toc229431643 \h 31
+
+
+七、系统测试 PAGEREF _Toc229431644 \h 35
+
+
+（一） 测试目的 PAGEREF _Toc229431645 \h 35
+
+
+（二） 测试方法 PAGEREF _Toc229431646 \h 35
+
+
+（三） 测试内容 PAGEREF _Toc229431647 \h 36
+
+
+（四） 测试分析 PAGEREF _Toc229431648 \h 36
+
+
+（五） 测试用例 PAGEREF _Toc229431649 \h 36
+
+
+八、总结 PAGEREF _Toc229431650 \h 37
+
+
+（一） 研究成果 PAGEREF _Toc229431651 \h 37
+
+
+（二） 存在问题 PAGEREF _Toc229431652 \h 38
+
+
+（三） 未来展望 PAGEREF _Toc229431653 \h 38
+
+
+参考文献 PAGEREF _Toc229431654 \h 39
+
+
+
+
+
+
+
+
+一、绪论
+
+当前，随着互联网的普及
+和网购平台
+的完善，大量用户和商家
+涌入网购
+平台，使得电商数据呈现爆发式增长，一方面，电商企业无法快速精准把握市场需求，无法及时调整商品库存从而错失商机；另一方面，电商企业难以精准
+把握热词背后
+的用户需求，无法
+实现热词与
+商品的精准匹配，导致商品推荐转化率偏低、运营成本增加。聚类算法作为数据挖掘领域的核心算法之一，能够将海量无序的数据按照相似性划分为不同的集群，为
+挖掘热词与
+商品的关联关系提供了有效的技术支撑
+
+研究背景
+
+
+随着数字经济的快速发展，电商平台已经成为大众满足日常购物需求的重要渠道，根据中国互联网络信息中心发布的统计报告，我国网民规模已突破十亿，淘宝、京东、拼
+多多等电商
+平台用户越来越多，交易规模也越来越大，每日产生的文本数据量更是PB级别。在这些海量数据中，蕴含着丰富的用户购物偏好、商品流行趋势等有价值的信息。因此，如何从
+海量电商热
+词数据中分析提取出有效信息并挖掘潜在规律，将其与店铺库存、商品推荐等功能有效地关联起来，对电商平台运营、商家选品、营销策略制定都非常重要。
+
+
+然而，传统
+的热词分析
+方法主要依赖人工归纳和统计报表，存在着效率低下、主观性强、难以处理大规模数据等明显不足。具体而言，人工分析方式受限于处理人员的专业水平和工作经验，难以保证分析结果的客观性和一致性；面对互联网产生的海量数据，传统方法在数据采集、存储和计算等方面面临巨大挑战；同时，孤立
+的热词分析
+难以揭示词汇之间的潜在关联，无法满足更深层次的语义挖掘需求。
+
+
+随着机器学习、自然语言处理、分布式计算等技术的快速发展，数据分析方法日趋成熟。
+KMeans
+聚类算法作为一种经典的无监督学习算法，能够将相似的数据对象自动分组，已被广泛应用于客户细分、图像压缩、文档聚类等领域。本系统创新型的将
+KMeans
+算法应用于电
+商热词
+分析，有望突破传统方法的局限性，实现
+电商热词数
+据的智能化、自动化的深度分析。
+
+
+基于上诉背景，本研究设计并实现了一套基于
+KMeans
+聚类算法的电
+商热词
+与商品关联分析系统，旨在整合数据采集与展示、聚类分析、数据可视化等核心功能，为用户提供一站式
+的热词分析
+解决方案。本系统主要
+用电商热词
+和商品数据作为研究对象，目标就是设计并实现一套轻量化、好上手的关联分析系统，用来帮助哪些中小电商商家不用花费太多就
+能做热词挖掘
+、聚类分析、关联规则提取和可视化展示，让运营决策可以更加高效、准确。
+
+国内外研究现状
+
+1.国外研究现状
+
+
+国外电商起步较早，对于电
+商热词
+的数据分析研究也有较深的挖掘。其中比较突出是聚类算法，国外对于
+KMeans
+、
+KMeans
+++、谱聚类等算法运用得很熟练，包括电
+商用户
+分群、商品分类、需求预测等等 REF _Ref229398905 \r \h \* MERGEFORMAT [7]。比如Amazon公司有一套基于
+KMeans
+聚类算法的商品关联推荐技术。他们的做法是分析用户搜索
+的热词以及
+用户的购买记录，挖掘
+出热词跟
+商品之间的关联关系，然后按照这些关联关系给用户精准推荐心仪的目标商品。Google公司也使用了
+KMeans
+算法，用来对电
+商热词做
+语义聚类，目的是让搜索结果更准确，精准知道顾客想买什么，从而达到提高营收的目的。所以，国外在聚类算法和电
+商热词
+结合上的运用已经做得很成熟。
+
+2.国内研究现状
+
+
+
+国内电商随着
+近几年互联网的飞速发展也渐渐发展壮大，同时电商数据分析的研究也应运而生，国内学者也对聚类算法在电商里的应用有了一定的研究 REF _Ref218769992 \r \h \* MERGEFORMAT [9]，尤其是电
+商热词
+跟商品关联分析这部分，国内主要使用方式为用
+KMeans
+做聚类热词，然后再结合商品属性数据，搭建一个关联模型。比如，用
+淘宝热词做
+实验：先分词、去停用词，进行常规预处理，然后使用
+KMeans
+算法进行聚类，对比
+不同热词集群
+对应的商品类别。
+
+
+因此，国内学者近些年对于
+KMeans
+聚类算法在电
+商热词
+与商品关联分析方面的运用也有较大研究。但是，对于目前的研究方向来说，也有一些问题。其一，部分研究方向较为单薄，
+只做热词聚类
+或者只做商品关联分析，没有将整个系统串联起来，形成完整的系统设计、落地方案，也没有形成全流程的统筹规划。其二，可视化效果相对比较复杂，
+参考淘宝的
+生意参谋，生成的数据量很详细，但对于经验较少的商家理解起来较为困难，无法从中直接抓住核心信息，增加了学习成本，因此难以解决中小电商的关键痛点。
+
+主要研究内容与方法
+
+1.研究内容
+
+
+本文的核心研究内容是主要是基于
+KMeans
+聚类算法的电
+商热词
+与商品关联分析系统的设计与实现，具体包括以下几个方面：
+
+
+（1）相关技术研究：本系统以
+KMeans
+聚类算法为核心，针对电
+商热词
+的战略分析需求，系统将聚类簇中心数K值固定为4，对应四个战略象限蓝海（市场大竞争小）、红海（市场大竞争大）、小众（市场小竞争小）、死海（市场小竞争大），有效避免了传统
+KMeans
+算法因随机选点导致的局部最优问题，提升了聚类结果的稳定性和准确性。在电
+商热词
+与商品关联分析的场景下，将
+每个热词的
+关联商品数（代表竞争强度）和热度值（代表市场机会）作为二维特征向量进行聚类。
+在热词与
+商品的关联分析方面，系统采用基于频次统计的直接映射方法，通过统计
+每个热词下
+关联商品的出现次数，识别
+与热词关联
+最为紧密的核心商品，从而为运营人员提供
+从热词分析
+到商品
+选品的完整决策
+链路。
+
+
+（2）系统需求分析：明确系统的功能需求和非功能需求，进行可行性分析（技术可行性、经济可行性、操作可行性），梳理系统的数据流程，为系统设计奠定基础。
+
+
+（3）系统设计：按照软件工程的设计思想，设计系统的总体架构，划分为四个模块：数据采集模块、聚类分析模块、可视化展示模块、系统管理模块；设计系统的数据库，包括用户表、
+热词数据表
+、聚类结果表等；设计各模块的详细功能和接口。
+
+
+（4）系统实现：基于Spring boot、Vue3等技术，实现系统各模块的功能，包括数据采集、聚类分析、可视化展示及用户管理；用
+KMeans
+聚类算法提升数据精度和效率。
+
+
+（5）系统测试：设计测试用例，对系统的功能、性能、兼容性等进行全面测试，验证系统的可行性和有效性，针对测试中发现的问题进行优化完善。
+
+2．研究方法
+
+
+（1）文献研究法：通过查阅国内外在聚类算法、电商数据与商品关联分析等领域的相关文献与研究成果，整理现有技术路线与应用案例，为本系统设计与算法改进提供理论依据。
+
+
+（2）实证研究法：选取部分电商平台
+的热词与
+商品数据作为实验样本，依次完成数据采集、聚类分析与可视化展示，验证系统在实际场景下的可用性与算法效果。
+
+
+（3）软件工程法：遵循需求分析、总体设计、详细设计、编码实现、功能测试的标准开发流程，完成系统从架构到功能的完整落地，保证系统稳定、易维护、可扩展。
+
+
+（4）对比实验法：将本文的基于
+KMeans
+算法的分析方式与传统分析方式进行对照测试，通过聚类精度、运行耗时等指标对比，证明改进算法的优势。
+
+3．论文整体结构
+
+
+本文的章节基于软件工程的标准流程，同时也符合毕业设计的规范要求。目的是围绕拟定的研究内容和系统建设目标，把全文分成了八个章节。每个章节之间衔接紧凑，逻辑通顺，从理论分析、系统设计，到实现、测试等步骤进行，最后形成一个完整的研究闭环。具体章节内容如下：
+
+
+第一章为绪论，作为全文的开篇部分，主要说明电
+商热词
+与商品关联分析的现实背景与行业痛点，阐明研究价值；整理国内外聚类算法及电商数据分析领域的研究进展，归纳现有成果的特点与局限；同时明确本文的研究内容与所使用的研究方法，搭建全文的整体框架。
+
+
+第二章介绍系统开发涉及的相关技术与工具。分别阐述电
+商热词
+采集、聚类分析方法，以及商品多维
+度特征
+数据展示；同时介绍后端、前端、数据库及算法实现所使用的开发工具，为后续系统设计提供技术基础。
+
+
+第三章开展系统需求分析与可行性论证。结合实际使用场景，明确系统的数据采集、聚类分析、可视化展示、用户管理四大功能需求，以及准确性、效率、稳定性等非功能需求；从技术、经济、操作三个方面判断系统开发的可行性；梳理系统整体数据流向，说明数据从采集到分析输出的完整过程，为系统设计提供依据。
+
+
+第四章进行系统总体设计。根据需求分析结果搭建前后端分离的三层架构，确定模块化、实用性、稳定性等设计原则；划分用户端与管理员
+端功能
+模块，明确各模块的职责与业务流程；完成数据库概念结构设计，确定主要实体及其联系，形成系统整体设计方案。
+
+
+第五章主要做系统详细设计。在总体设计的基础上，展示类图、时序图等结构设计。然后按照每个功能模块的界面设计、页面跳转逻辑进行说明。以及数据库的物理表设计，字段名称、字段类型、
+主外键约束
+等规则的确定与使用，前后端交互的接口定义，如：参数是什么、请求方式用GET还是POST、返回什么格式等等。
+
+
+第六章主要对编码和功能实现进行介绍。具体流程为：先按照详细设计将MySQL数据库搭起来，接着按照功能需求进行建表，然后逐一介绍用户端和管理员端的功能。
+
+
+第七章对系统进行全面测试与验证。明确测试目标与方法，设计功能、性能、兼容性等测试用例；对数据采集、聚类分析、可视化展示等核心模块进行测试并记录结果；对测试数据进行分析，判断系统是否达到设计要求，并对存在的问题提出优化方向。
+
+
+第八章对全文进行总结。梳理研究成果，提炼系统的优势与创新点，客观的指出设计与实现中的不足；结合电商行业发展与技术趋势，以及对系统未来的优化方向、功能扩展进行展望，为后续相关研究提供参考。
+
+
+
+二、相关技术与开发工具介绍
+
+
+KMeans
+聚类算法
+
+1.传统
+KMeans
+聚类算法的实现
+
+
+
+KMeans
+是一种典型的无监督聚类方法，核心思路是把一组数据划分成K
+个
+簇，让每个簇内部的数据尽可能相似，不同簇之间差异尽可能比较明显。算法先随机设置K值作为初始中心，再把每个样本分配到距离最近的簇，不断更新
+簇
+中心，直到结果稳定。
+KMeans
+聚类算法的优点很明显 REF _Ref218769899 \r \h \* MERGEFORMAT [5]：一、原理简单：只有“分配点到最近质心”和“更新质心”两步，聚类结果可以清晰解释为什么
+某个热词被
+归为蓝海或红海。二、运行速度快：时间复杂度接近线性，对几十到上百条数据能在毫秒级完成聚类，用户点击后即时响应。三、适合数值型数据：天然擅长处理连续数值特征。
+
+2.适配本系统的数据优化
+
+
+为了
+适配电商热词
+与商品数据的特点，本系统从几个方面进行优化： 
+
+
+（1）二维特征向量提取：系统将
+每个热词的
+关联商品数（代表竞争强度，例如3200个）和热度值（代表市场机会，例如8500），这两个数字组成一个坐标点，比如 [3200, 8500]作为二维特征向量，这样
+每个热词就
+从文字变成了二维平面上的一个点。 
+
+
+（2）数据标准化映射：通过Min-Max标准化方法将原始数据线性映射到[0,1]区间，消除不同量纲对距离计算的影响。Min-Max标准化的做法是：把每个数值按（当前值-最小值）除以（最大值-最小值）压缩到0到1之间。例如，若热度值最小为890、最大为9800，热度8500压缩后约为(8500-890)/(9800-890)=0.85。所有数值都变成0到1之间的小数，两个特征就处于同等地位。
+
+
+（3）执行聚类：步骤1：从标准化后的点中随机选1个作为第一个质心，步骤2：计算其余点到质心的最短距离，步骤3：距离最远的点大概率被选为下一个质心，重复步骤2和步骤3，直到选出4个质心，停止迭代，得到最终的聚类结果。
+
+
+（4）输出结果：此时输出
+每个热词属于
+哪个簇（簇编号0、1、2、3），4个簇中心的最终质心坐标，例如：电动车头盔，簇0，质心在[0.03，0.52]；阅读架，簇1，质心在[0.04，0.08]；台灯，族2，质心在[0.02，0.58]；花洒，簇3，质心在[0.11，0.68]
+
+系统开发相关技术 REF _Ref218770009 \r \h \* MERGEFORMAT [3]
+
+为完成电
+商热词
+与商品关联分析系统的整体开发，本文选用Java作为主要开发语言，搭配Spring Boot、Vue.js、MySQL等成熟技术，搭建前后端分离架构，各项技术的具体用途如下：
+
+1.后端以Java语言为基础， Spring Boot为框架来进行接口开发。Spring Boot的优势在于高效、稳定，还自带三层架构的设计模式，Controller层、Service层、DAO层。配合
+MyBatis
+-Plus工具，数据操作和接口开发都能快速搞定。
+
+2.前端以Vue框架为基础，主要用来搭交互式页面。再搭配Element UI组件库，用来做界面开发和优化。Vue优势在于轻量、简洁，运行和响应速度快，功能全面，页面数据的动态更新和交互控制都能实现，整体响应性能提升较为明显。Element UI好处是有现成的界面组件，直接调用即可，不用自己重复造轮子，比如按钮、表格、表单等小组件的使用非常方便快捷。所以界面布局规整、操作方便，能够有效降低开发成本，提高用户体验。
+
+3.数据处理与分析技术：核心算法用是
+KMeans
+聚类，主要实现核心
+功能热词聚类
+。数据呈现部分，采用了Element Plus组件库里的图表组件，用来展示可视化图表，比如聚类分布、聚类占比、
+热词战略
+象限图等，能够让用户快速理解，
+让分析
+结论更直观，不用看枯燥的数字，提高数据可理解性，让不懂业务的人也看得懂，减少系统推广成本。
+
+
+
+三、系统可行性与需求分析
+
+需求分析
+
+需求分析是系统设计和实现的基础，本系统通过调研电商平台运营需求和用户需求，明确系统的功能需求和非功能需求，确保系统能够满足实际应用场景。用户用例图如图3-1所示
+
+
+
+图3-1 用户用例图
+
+功能需求
+
+系统的功能需求主要包括系统管理、数据采集、聚类分析、可视化展示和个人信息管理五个核心模块，各模块的具体功能如图3-2所示：
+
+
+
+
+
+图3-2 系统流程图
+
+（1）数据采集模块：需要采集的
+热词信息
+具体有这几项：热词、热度值、关联商品数、关联商品等，用户需要将准备好的文件导入系统，支持Excel和CSV两种格式上传，也支持手动录入，导入后系统会自动展示数据，并支持增删查改操作；数据采集模块流程图如图3-3所示。
+
+
+
+图3-3 数据采集模块
+
+（2）聚类分析模块：用户点击执行聚类，系统会将用户上传的数据进行聚类，。用到的核心算法是
+KMeans
+聚类算法，聚类完成后，结果用表格形式输出：
+每个热词对应
+的具体战略类型、主要关联商品等，同时将结果存储到数据库，进行持久化保存，方便之后的可视化展示模块调用。聚类分析模块流程图如图3-4所示。
+
+
+
+图3-4聚类分析模块
+
+（3）可视化展示模块：主要负责将聚类分析模块所得的各类成果通过可视化图表的方式进行呈现。因为考虑到用户很少能够看得懂数据，图表能减少理解成本，提高用户的决策速度，大大减少用户理解分析结果所需的认知成本，同时加快数据观察与决策制定的速度。技术上采用
+ECharts
+引擎作为底层支撑，界面布局是用的卡片式多图组合结构。核心展示包括：聚类分布、聚类占比条形图、聚类分布饼状图。同时系统还支持用户导出各个图表以供后期决策分析。
+
+（4）用户管理模块：主要提供个人信息查看、密码修改、权限范围说明等功能，这个模块主要功能是在登录状态下读取用户身份信息，修改个人密码等，目的就是保障账号安全。与后端结合形成安全管理闭环，是比较常规的保障账号安全环节。
+
+非功能需求
+
+系统在非功能层面主要满足准确性、高效性、稳定性、易用性、兼容性五项要求，具体设计指标如下：
+
+（1）准确性：分三个模块，其中数据层面：支持多种格式导入以及用户手动添加数据的方式，保证数据真实有效；聚类分析层面：
+热词聚类
+准确率不低于85%，关联商品分析误差控制在10%以内。结果要可信，不能乱给用户提建议，避免决策失误带来损失。
+
+（2）高效性：其中导入效率：100条热词数据，处理时间不超过1分钟，正常情况几秒钟就能跑完；算法效率：
+100条热词聚类
+耗时不超过1分钟。这个经过测试，基本达标；系统响应：用户点一下，响应时间≤2秒；页面加载≤3秒，尽量减少用户等待时间。
+
+（3）稳定性：系统得能长期稳定跑，不能动不动闪退、卡顿，周故障次数不高于5次；面对较大数据量时，系统得扛得住，性能不能明显往下掉。
+
+（4）易用性：界面简洁清晰、操作流程直观，不需要专业技术背景的人也能快速上手，方便用户完成采集、分析、查看这些全流程操作。
+
+（5）兼容性：浏览器兼容：支持Chrome、Edge这些主流浏览器，界面和功能都得正常；系统兼容：兼容市面上主流的Windows各个版本系统，后端服务能稳定部署。
+
+可行性分析
+
+可行性分析是判断系统是否能够顺利开发和应用的重要依据，本文从技术可行性、经济可行性和操作可行性三个方面，对系统进行可行性分析。
+
+技术可行性
+
+本系统选用的技术
+栈
+均为当前行业成熟方案，整体实现难度适中，不存在难以攻克的技术障碍，具体分析如下：
+
+（1）聚类算法：
+KMeans
+是数据挖掘领域应用广泛的成熟算法，相关理论与开源实现丰富，可快速完成开发与优化。
+
+（2）数据导入：热词数据导入并展示等环节均有成熟工具库支持，处理效率与结果精度均可得到保障。
+
+（3）系统开发：Spring Boot、Vue、MySQL均为主流Web开发技术，文档与社区资源充足，能够高效完成前后端搭建。
+
+（4）可视化展示：采用可视化
+库实现
+图表渲染，支持多种展示形式，可满足聚类结果的直观呈现需求。
+
+同时，本项目所用到的技术均为本科阶段核心学习内容，开发者具备对应的设计、编码与测试能力。因此，系统在技术层面具备充分可行性。
+
+经济可行性
+
+经济可行性主要评估开发、运行、维护成本与实际收益的匹配程度，具体分析如下：
+
+（1）开发成本：系统全程使用Spring Boot、Vue、MySQL等开源框架与软件，没有版权费用；开发由毕业设计人员完成，无额外人力成本；硬件仅
+需普通
+计算机或入门级服务器，整体投入较低，总成本可控制在1万元以内。
+
+（2）运行成本：系统后期可部署于阿里云、
+腾讯云这种轻量云
+服务器上，每月服务器费用大概100块，网络费50元，数据存储成本较低，100万条
+数据月
+存储成本不高于50元，年度总运行成本不超过2400元。
+
+（3）经济效益：系统用起来之后，
+能为电
+商商家对热词数据进行精准分析，商品推荐的能提升10%到15%。同时，通过数据分析优化运营策略，运营成本也能降低5%到10%。对于中小电商来说，投入成本远远小于营业额。
+
+综上，系统在经济层面具备良好可行性。
+
+操作可行性
+
+操作可行性主要衡量系统是否易于普通用户使用，具体分析如下：
+
+（1）操作门槛：系统界面设计简洁，交互流程清晰，采用图形化按钮与表单操作，用户只需点击、输入即可完成数据上传、分析与查看，无需专业技术背景，普通运营人员经过简短培训即可独立使用。
+
+（2）易用性设计：系统开发人员可随时指导用户完成操作；界面
+支持自
+适应布局，在不同浏览器上均可正常显示，使用场景灵活。
+
+因此，系统在操作层面具备良好可行性。
+
+数据流程分析
+
+系统的数据流程主要描述热词数据从采集到最终生成聚类分析图表结果的整个过程，明确数据的来源、处理步骤和输出结果，为系统设计提供依据。系统的数据流程如下，系统数据流程图如图3-5所示：
+
+
+
+图3-5系统数据流程
+
+1.数据采集阶段
+
+通过用户导入EXCEL和CSV两种格式或手动输入数据的方式将热词数据进行上传，
+热词数据
+包括热词、热度值、关联商品数、关联商品等信息。
+
+2.聚类分析阶段
+
+采用
+KMeans
+聚类算法，对用户上传的热词数据进行聚类，得到聚类结果；计算战略类型并展示。
+
+3.可视化展示阶段
+
+通过可视化工具绘制聚类分析图、聚类占比图、聚类分布图、
+热词战略
+象限图等，直观展示数据和分析结果，供用户查看和使用。
+
+4.系统管理阶段
+
+管理员对用户、数据、系统参数进行管理，包括新增用户、登录、权限分配、更改用户信息、删除用户等，确保系统正常运行和数据安全。
+
+
+
+四、系统总体设计
+
+系统总体功能设计
+
+总体架构设计
+
+本系统设计的电
+商热词
+与商品关联分析系统，主要用到的是前后端分离的三层架构，前端展示层、后端服务层和数据存储层，前端展示层使用VUE框架和
+Elment
+ UI组件库，进行数据采集，聚类分析，可视化展示，个人信息管理，后端服务层使用Spring boot框架，
+MyBatis
+-Plus库和
+Kmeans
+聚类库进行数据保存，数据增删查改，聚类分析算法，聚类分析结果保存，聚类分析结果增删查改，个人信息增删查改，数据存储
+增使用
+MySQL数据库，保存原始数据，聚类数据，用户数据，前端通过向后端发送HTTP请求来进行数据交互，后端通过
+MyBatis
+-Plus与数据库交互，并将结果通过API接口方式返回给前端。各层之间相互独立，通过接口协同工作，保证了系统高度可扩展性和可维护性，便于后期进行修改功能以及维护，系统流程图如图4-1所示。
+
+
+
+图4-1系统流程图
+
+（1）前端展示层：这一层是最上面，负责界面渲染和用户交互。主要就是用户看到的、点的部分。这层用Vue搭配Element UI组件库开发，通过HTTP
+请求跟
+后端要数据，拿到分析结果之后，渲染成可视化图表给到用户。同时，用户点的各种按钮、输入的内容，也由这一层接收，然后转发给后端处理，前端按角色分了两块：用户端和管理员端，用户
+端主要
+有数据采集、聚类分析、可视化展示、个人信息管理等模块，管理员
+端主要
+有用户管理、日志查看、系统监控等。
+
+（2）后端服务层：这是系统的核心处理层。前端发来的请求到这里解析，然后执行业务逻辑。用的Spring Boot框架，遵循三层架构规范：Controller层、Service层、Mapper层，对外提供统一的接口服务，另外，数据校验、业务处理、权限控制也都在这层完成。
+
+（3）数据存储层：这一层在最底下，负责
+存储全
+量业务数据。所有数据最终都会存储到这里，系统使用MySQL数据库，后端通过
+MyBatis
+-Plus实现数据访问和交互，主要就是增删查改等持久化操作。
+
+系统设计原则
+
+为了保证系统结构合理、易于扩展与后期维护，制定了以下五项原则：
+
+（1）模块化原则：把系统按功能拆成多个独立模块，每个模块只管自己的功能，模块之间通过标准接口交互。这么做能降低耦合度，保证改一个地方不会牵连别的模块。后面想加功能或升级也会比较好改，维护起来也方便快捷。
+
+（2）实用性原则：围绕电
+商真实业务
+场景来设计功能和界面。解决的实际问题，运营人员日常用起来很顺手。界面和流程简单、易用，提升实用价值。
+
+（3）可靠性原则：设计的时候得把数据安全和运行稳定考虑进去，主要用了身份校验、登录状态判断、路由拦截、权限分级这些手段，反正就是保证系统持续可靠地跑，防止丢数据和泄露数据。
+
+（4）可扩展性原则：架构和模块设计预留出可扩展空间。电商行业发展快，需求变化也快，后期如果要接入拼多多、
+抖音等
+平台的数据，可直接增加功能，无需推翻底层代码重写。
+
+（5）规范性原则：代码风格、接口格式、数据结构都得统一，严格按照软件工程规范和技术标准来搞，方便后期维护，大大降低后期维护成本。。
+
+用户功能模块设计
+
+根据系统的总体架构和功能需求，将系统划分为五个核心功能模块，每个模块再划分为多个子模块，详细设计各模块的功能、接口和处理逻辑，确保模块功能的完整性和可实现性。
+
+数据采集模块设计
+
+数据采集模块主要负责采集电商平台的热词数据，用户上传
+主流电
+商平台（淘宝、京东）的搜索热词数据，支持手动多格式文件上传和手动增加数据，用户上传后系统将数据实时保存到数据库，进行持久化操作，并直接展示到页面，以供用户直接在前端页面对已上传的数据进行模糊查询，增加，删除，批量删除，编辑等操作，提高用户输入数据的可靠性，如果数据量过大，系统还做了自动分页功能，便于用户查看，提高界面友好度。
+
+聚类分析模块设计
+
+聚类分析模块主要负责对用户上传的数据进行二维特征向量标准化，生成可用于聚类特征向量，然后将标准化的数据进行聚类，包括所属战略象限等进行展示。
+
+可视化展示模块设计
+
+可视化展示模块主要负责对之前处理的数据进行可视化展示，包括聚类分布、聚类占比、
+热词战略
+象限等进行条形图、饼状图、坐标轴等形式展示。
+
+个人信息管理模块设计
+
+个人信息管理模块主要对用户个人信息查看，修改密码，以及权限可访问、
+服务端鉴权
+等功能之前展示，并且支持用户更改密码，更改前需用户提供原密码，并且新密码有二次鉴定，用户更改密码后系统会自动退出登录，返回登录页面让用户重新登录，提高了安全性。
+
+管理员功能模块设计
+
+管理员功能模块是系统管理模块的核心组成部分，主要负责系统的用户信息管理、权限控制与系统配置等后台管理功能。本模块面向系统管理员，提供以下子模块：
+
+用户信息管理子模块
+
+（1）功能：负责对系统内全部用户账号进行统一管理，覆盖管理员与普通用户两类角色，保障账号信息规范可控。
+
+（2）处理逻辑：管理员可查看完整用户列表，并支持按用户名、角色等条件进行筛选查询；可新增用户账号，配置用户名、密码、角色、邮箱等基础信息，保证用户名唯一且密码加密存储；支持对已有用户信息进行编辑，包括权限调整、密码重置等操作；支持单条与批量删除用户，执行前均需二次确认，避免误操作。
+
+（3）接口设计：/admin/list：分页查询用户信息，支持多条件筛选；/admin/add：新增系统用户；/admin/update：修改用户相关信息；/admin/del：单个删除或批量删除指定用户。
+
+权限管理子模块
+
+（1）功能：依据用户角色（管理员/普通用户）对前端菜单展示和操作权限进行精细化控制。
+
+（2）处理逻辑：管理员登录后可使用系统全部功能；普通用户仅开放数据采集、聚类分析、可视化展示、个人信息等基础页面，不显示系统管理相关菜单。后端通过自定义注解或拦截器完成角色校验，对未授权访问直接返回异常信息。
+
+（3）接口设计：权限校验逻辑集成于系统拦截器与网关中，不单独提供接口。
+
+日志查看子模块
+
+（1）功能：查询所有信息，包括用户登录信息（操作步骤和操作者）、数据预处理信息、聚类信息、数据备份信息等。
+
+（2）处理逻辑：管理员可在日志查看界面点击查询可查看全部日志，也可进行模块筛选分类查询日志信息。
+
+（3）接口设计：/admin/config/get（
+GET
+）：获取所有信息。
+
+数据库概念设计
+
+设计目标主要是两个：一是多角色协同操作，二是
+热词全
+流程分析，主要目的是保证不同身份的人（管理员、普通用户）都要能用，
+而且热词从
+采集进来，到聚类，最后可视化展示，整条链的数据都得管起来，所以围绕几个关键实体搭数据结构：用户、热词数据、聚类结果等，把这些实体之间的逻辑关系理清楚，为后续做逻辑设计和物理表设计提供依据，这么设计的好处是可以完整
+记录热词的
+全流程数据：从采集开始，聚类再到可视化展示，每一步都有记录。数据可追溯、可核查，出了问题能倒回去查。设计的时候，重点考虑了数据的完整性和一致性。每个业务对象的核心属性和关联规则都明确下来，这样不管是管理员还是普通用户，拿到的数据都是准确、实时的，其实实时性这块后面还得靠缓存和索引配合，
+概念层先保证
+逻辑正确就行。另外，也预留了扩展空间，便于后期增加新功能或者业务拓展，改起来方便快捷高效。让数据存储结构更规范、更高效，给系统整体稳定运行提供可靠的数据支撑。
+
+
+数据库主要的实体属性
+
+本项目根据需求分析，主要实体属性如下：
+
+用户表：(用户ID、用户名、密码、角色、邮箱、创建时间、更新时间)
+
+
+热词数据表
+：(
+热词
+ID、
+热词名称
+、热度值、关联商品数、关联商品列表、创建时间)
+
+聚类结果表：(结果ID、
+热词名称
+、聚类簇编号、战略标签、原始热度值、原始关联商品数、标准化竞争强度、标准化机会强度、创建时间执行时间)
+
+数据库概念设计ER图如图4-2所示
+
+表4-2 数据库概念设计ER图
+
+
+
+五、系统详细设计
+
+
+热词系统
+后端实现设计
+
+系统后端采用
+SpringBoot
+框架，主要类及其关系如下：
+
+（1）实体类：User、
+HotWordData
+、
+ClusterResult
+，对应数据库表。
+
+（2）控制器类：
+UserController
+：处理用户查询、新增、修改、删除以及登录判断相关请求；
+HotWordDataController
+：
+处理热词采集
+、查询、新增、修改、删除等；
+ClusterResultController
+：保存聚类分析结果；
+
+（3）服务类：每个Controller对应一个Service类，封装业务逻辑。
+
+（4）数据访问层：每个接口继承
+BaseMapper
+类操作数据库。
+
+（5）工具类：包括Captcha等用来存储验证码缓存，移除验证码等操作。
+
+功能模块界面设计
+
+数据采集界面主要为：上传区、任务执行区、结果预览区。上
+传区域
+用于进行文件上传，中间区域用于对数据进行查询（支持模糊查询）、新增、批量删除功能，下方区域展示用于将用户上传的热词数据进行展示和编辑等操作。用户上传文件后，系统自动从数据源获取热词，并实时展示在前端页面。
+
+数据采集界面设计如图5-1所示：
+
+图5-1 数据采集界面设计图
+
+聚类分析界面采用功能按钮、搜索框、结果表格三区布局形式，用户在上传完数据后来到这个页面点击执行聚类后，即可查看热词数据聚类后的结果与战略类型分布情况以及主要关联商品信息。系统依托
+KMeans
+算法对
+热词完成
+自动分组，并输出聚类效果，便于用户快速识别数据背后的战略类型分布结构。
+
+聚类分析界面设计如图5-2所示：
+
+图5-2 聚类分析界面设计图
+
+数据可视化界面：采用“多图卡片大屏式布局”，上层展示聚类结果分布图与聚类占比条形图，下层展示聚类分布饼状图与
+热词战略
+象限图。系统将战略象限分布、聚类以图形化方式呈现，让用户快速理解数据特征与业务关系。
+
+数据可视化界面设计如图5-3所示：
+
+图5-3 数据可视化界面设计图
+
+个人信息管理界面：采用“个人信息卡片+密码修改表单+权限说明区”布局，兼顾账号信息查看与安全操作。用户可查看身份与角色、完成密码更新并明确当前可访问功能范围，保障账号安全与权限透明。
+
+个人信息管理界面设计如图5-4所示：
+
+图5-4 个人信息管理界面设计图
+
+数据库表设计
+
+本系统选用MySQL数据库实现数据的持久化存储，结合电
+商热词
+分析系统的实际业务功能需求，共设计3张核心数据表，分别为用户表、
+热词数据表
+、聚类结果表。各数据表结构规范、关联逻辑合理，能够全面支撑系统各项业务流程的正常运转，确保数据存储与调用的稳定性和高效性。
+
+1. 数据库主要实体设计
+
+（1）用户：主键id，用户名，密码，角色，邮箱，创建时间，更新时间，用户表如表5-1所示。
+
+表5-1 用户表
+
+序号
+
+字段
+
+类型
+
+长度
+
+能否为空
+
+解释
+
+1
+
+Id
+
+
+bigint
+
+
+-
+
+否
+
+用户ID
+
+2
+
+username
+
+varchar
+
+50
+
+否
+
+用户名
+
+3
+
+password
+
+varchar
+
+100
+
+否
+
+密码
+
+4
+
+role
+
+varchar
+
+20
+
+是
+
+角色（user/admin）
+
+5
+
+email
+
+varchar
+
+100
+
+是
+
+邮箱
+
+6
+
+
+create_time
+
+
+datetime
+
+-
+
+是
+
+创建时间
+
+7
+
+
+update_time
+
+
+datetime
+
+-
+
+是
+
+更新时间
+
+（2）热词数据：主键id，
+热词名称
+，热度值，关联商品数，关联商品列表，创建时间，热词表如表5-2所示。
+
+表5-2 热词表
+
+序号
+
+字段
+
+类型
+
+长度
+
+能否为空
+
+解释
+
+1
+
+Id
+
+
+bigint
+
+
+-
+
+否
+
+
+热词
+ ID
+
+2
+
+keyword
+
+varchar
+
+100
+
+否
+
+
+热词名称
+
+
+3
+
+heat
+
+int
+
+-
+
+否
+
+热度值
+
+4
+
+
+product_count
+
+
+int
+
+-
+
+否
+
+关联商品数
+
+5
+
+products
+
+text
+
+-
+
+是
+
+关联商品列表
+
+6
+
+
+create_time
+
+
+datetime
+
+-
+
+否
+
+创建时间
+
+（4）聚类结果：主键id，
+热词名称
+，聚类簇编号，战略标签，原始热度值，原始关联商品数，竞争强度，机会指数，关联商品列表，创建时间，聚类结果表如表5-3所示。
+
+表5-3 聚类结果表
+
+序号
+
+字段
+
+类型
+
+长度
+
+能否为空
+
+解释
+
+1
+
+id
+
+
+bigint
+
+
+-
+
+否
+
+结果ID 
+
+2
+
+keyword
+
+varchar
+
+100
+
+否
+
+
+热词名称
+
+
+3
+
+
+cluster_id
+
+
+int
+
+-
+
+否
+
+
+簇
+编号
+
+4
+
+
+cluster_label
+
+
+varchar
+
+20
+
+否
+
+战略标签 
+
+5
+
+heat
+
+int
+
+-
+
+否
+
+原始热度值
+
+6
+
+
+product_count
+
+
+int
+
+-
+
+否
+
+原始关联商品数
+
+7
+
+
+x_normalized
+
+
+double
+
+-
+
+否
+
+标准化后的竞争强度
+
+8
+
+
+y_normalized
+
+
+double
+
+-
+
+否
+
+标准化后的机会指数
+
+9
+
+products
+
+text
+
+-
+
+是
+
+关联商品列表
+
+10
+
+
+create_time
+
+
+datetime
+
+-
+
+否
+
+记录创建时间
+
+
+
+
+
+
+
+
+
+
+
+
+
+功能模块设计时序图
+
+为清晰展示用户功能模块与系统各层组件（前端页面、Controller、Service、数据库）之间的交互顺序与消息传递过程，主要模块为登录模块、管理员查询模块、批量删除模块，以下为部分模块绘制时序图，详细描述请求从发起到响应的完整调用链路。
+
+1. 登录模块时序图
+
+用户在登录页面输入账号密码并点击登录后，前端向后端提交POST /login登录请求；后端首先校验请求格式有效性，若格式有效则向数据库查询对应用户名的用户信息，数据库返回用户数据后，后端执行密码验证，若密码验证成功，后端返回200 OK + token，最终跳转至系统首页，若密码验证失败，后端返回401 Unauthorized，前端提示用户 “密码错误”，若请求格式无效，后端返回400，前端提示用户 “请求格式错误”，登录流程结束。登录模块时序图如图5-4所示：
+
+
+
+图5-4 登录模块时序图
+
+2. 管理员查询模块时序图
+
+管理员进入用户管理用户信息界面后，前端向后端发起查询请求；后端接收请求后，根据管理员权限校验查询合法性，校验通过后向数据库调取对应数据，数据库返回数据后，后端将数据列表返回给前端，前端渲染查询结果表格。管理员可根据用户名等条件进行筛选查询，前端携带筛选参数重新发起查询请求，后端根据参数调用Mapper对应的查询类执行条件查询，数据库返回匹配数据，最终前端刷新并展示筛选后的结果列表，完成管理员
+查询全
+流程。管理员查询模块时序图如图5-5所示。
+
+
+
+图5-5 管理员登录模块时序图
+
+
+
+系统实现
+
+数据库实现
+
+（1）在MySQL中创建数据库，命名为
+hotwordinsight
+。如图6-1所示
+
+
+
+图6-1 创建数据库
+
+（2）在
+Navicat
+或命令行中执行以下SQL语句，创建所有表。如下是创建user表的MySQL语言：
+
+
+CREATETABLE`user
+
+`(
+
+
+`
+id`bigintNOTNULLAUTO_INCREMENT
+,
+
+`
+username`
+varchar
+(50)NOTNULL
+,
+
+`
+password`
+varchar
+(100)NOTNULL
+,
+
+`
+role`
+varchar
+(20)
+DEFAULT'user
+
+',
+
+`
+email`
+varchar
+(100)DEFAULTNULL
+,
+
+`
+create_time`datetimeDEFAULTCURRENT_TIMESTAMP
+,
+
+`update_time`datetimeDEFAULTCURRENT_TIMESTAMPONUPDATECURRENT_TIMESTAMP,
+
+PRIMARYKEY(`id`),
+
+
+UNIQUEKEY`uk_username
+`(`username`)
+
+
+)ENGINE
+=
+InnoDBDEFAULTCHARSET
+=utf8mb4;
+
+MySQL数据库中的user的设计表如图6-2所示。
+
+
+
+图6-2 user的表设计
+
+（3）在idea中连接MySQL数据库。如下是连接数据库的核心代码：
+
+ 
+&lt;!--
+ MySQL 驱动 --&gt;
+
+ &lt;dependency&gt;
+
+ &lt;
+groupId
+&gt;
+com.mysql
+&lt;/
+groupId
+&gt;
+
+ &lt;
+artifactId
+&gt;
+mysql
+-connector-j&lt;/
+artifactId
+&gt;
+
+ &lt;scope&gt;runtime&lt;/scope&gt;
+
+ &lt;/dependency&gt;
+
+
+
+ 
+&lt;!--
+ Druid 连接池 --&gt;
+
+ &lt;dependency&gt;
+
+ &lt;
+groupId
+&gt;
+com.alibaba
+&lt;/
+groupId
+&gt;
+
+ &lt;
+artifactId
+&gt;druid-spring-boot-3-starter&lt;/
+artifactId
+&gt;
+
+ &lt;version&gt;1.2.20&lt;/version&gt;
+
+ &lt;/dependency&gt;
+
+
+
+spring:
+
+ 
+datasource
+:
+
+ driver-class-name: 
+
+com.mysql
+.
+cj.jdbc
+.Driver
+
+
+ url: 
+jdbc:mysql://localhost:3306/hotwordinsight?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai
+
+
+ username: root
+
+ password: root
+
+ type: 
+
+com.alibaba
+.
+druid.pool
+.DruidDataSource
+
+
+ druid:
+
+ initial-size: 5 # 初始化大小
+
+ min-idle: 5 # 最小连接池数量
+
+ max-active: 20 # 最大连接池数量
+
+ max-wait: 60000 # 获取连接最大等待时间，单位毫秒
+
+ validation-query: SELECT 1 # 检测连接是否有效的
+sql
+，要求是一个查询返回1的
+sql
+，如果
+validationQuery
+为null，
+testOnBorrow
+、
+testOnReturn
+、
+testWhileIdle
+都不会起作用。
+
+ test-while-idle: true # 申请连接的时候检测，如果空闲时间大于
+timeBetweenEvictionRunsMillis
+，执行
+validationQuery
+检测连接是否有效。
+
+ test-on-return: false # 归还连接时检测，默认false，建议配置为true，不影响性能，并且保证安全性。
+
+ test-on-borrow: true # 申请连接时执行
+validationQuery
+检测连接是否有效，做了这个配置会降低性能。
+
+在
+springboot
+配置文件中完成对本网站中数据库的配置，
+
+管理员功能模块的实现
+
+管理员页面基础功能模块包括用户账号可视化展示、新增用户、数据管理、日志查看、系统监控等。以查询功能为例：
+
+后端实现：
+
+创建
+UserController
+，定义/admin/list接口。调用数据库用来添加
+
+前端实现（
+Vue+ElementUI
+）：
+
+在entity文件夹里创建User类，并通过@TableName("user")与@TableId(type = 
+IdType.AUTO
+)与数据库表名及表结构一一对应，接着创建UserService.java接口并继承
+IService
+接口，接下来在
+impl
+文件夹里创建UserServiceImpl.java继承
+ServiceImpl
+并实现
+UserService
+接口，然后创建mapper文件夹并创建UserMapper.java接口并继承
+Mybatis
+-plus里的
+BaseMapper
+实现CRUD功能，之后创建controller文件夹创建UserController.java文件实现功能，并提供接口供前端调用，
+UserController
+部分核心代码如下：
+
+
+
+@RestController
+
+@Tag(name = "
+热词相关
+信息管理")
+
+public class 
+UserController
+ {
+
+ @Resource
+
+ private 
+UserService
+ 
+userService
+;
+
+
+
+ @Resource
+
+ private 
+CaptchaCache
+ 
+captchaCache
+;
+
+
+
+ @Operation(summary = "添加用户相关信息")
+
+ @PostMapping("/admin/add")
+
+ @SaCheckLogin
+
+ @CrossOrigin
+
+ public R 
+add(
+@RequestBody User 
+user){
+
+
+ 
+LambdaQueryWrapper
+&lt;User&gt; wrapper = new 
+LambdaQueryWrapper
+&lt;
+&gt;(
+);
+
+ 
+
+wrapper.eq
+
+(
+User::
+
+getUsername
+, 
+
+user.getUsername
+
+());
+
+ long count = 
+userService.count
+(wrapper);
+
+ if (count &gt; 
+0){
+
+
+ throw new 
+
+BussinessException
+(
+
+ResponseCode.USER_EXIST
+);
+
+ }
+
+ 
+userService.save
+(user);
+
+ return 
+R.success
+("添加用户成功！");
+
+ }
+
+
+
+ @Operation(summary = "查询用户")
+
+ @PostMapping("/admin/list")
+
+ @SaCheckLogin
+
+ @CrossOrigin
+
+ public R&lt;
+PageInfo
+&lt;User&gt;&gt; 
+list(
+@RequestBody User 
+user
+, @RequestParam Integer 
+pageNum
+, @RequestParam Integer 
+
+pageSize
+){
+
+
+ 
+LambdaQueryWrapper
+&lt;User&gt; wrapper = new 
+LambdaQueryWrapper
+&lt;
+&gt;(
+);
+
+ 
+
+wrapper.like
+
+(
+
+user.getUsername
+
+(
+)!=
+null, 
+User::
+
+getUsername
+, 
+
+user.getUsername
+
+());
+
+ 
+
+wrapper.like
+
+(
+
+user.getRole
+
+(
+)!=
+null, 
+User::
+
+getRole
+, 
+
+user.getRole
+
+());
+
+ 
+
+wrapper.orderByDesc
+
+(
+User::
+
+getId
+);
+
+ 
+PageHelper.startPage
+(
+pageNum
+, 
+pageSize
+);
+
+ List&lt;User&gt; list = 
+userService.list
+(wrapper);
+
+ 
+PageInfo
+&lt;User&gt; 
+pageInfo
+ = new 
+PageInfo
+(list);
+
+ return 
+R.data
+(
+pageInfo
+);
+
+ }
+
+
+
+ @Operation(summary = "修改用户相关信息")
+
+ @PostMapping("/admin/update")
+
+ @SaCheckLogin
+
+ @CrossOrigin
+
+ public R 
+update(
+@RequestBody User 
+user){
+
+
+ 
+userService.updateById
+(user);
+
+ return 
+
+R.success
+
+();
+
+ }
+
+
+
+ @Operation(summary = "根据id删除用户相关信息")
+
+ @PostMapping("/admin/delete")
+
+ @SaCheckLogin
+
+ @CrossOrigin
+
+ public R 
+delete(
+@RequestParam List&lt;Long&gt; 
+ids){
+
+
+ if (ids == null || 
+
+ids.isEmpty
+
+()) {
+
+ throw new 
+
+BussinessException
+(
+
+ResponseCode.ERROR
+);
+
+ }
+
+ 
+userService.removeByIds
+(ids);
+
+ return 
+
+R.success
+
+();
+
+ }
+
+
+
+ @Operation(summary = "登录")
+
+ @PostMapping("/admin/login")
+
+ @CrossOrigin
+
+ public R&lt;User&gt; 
+login(
+@RequestBody User 
+user){
+
+
+ /**
+
+ * 1.验证验证码
+
+ * 2.用户名密码验证
+
+ * 3.satoken登录后，获取token
+
+ */
+
+ if (
+StringUtils.isBlank
+(
+
+user.getCaptchaId
+
+()) || 
+StringUtils.isBlank
+(
+
+user.getCaptchaCode
+
+()
+)){
+
+
+ throw new 
+
+BussinessException
+(
+
+ResponseCode.CAPTCHA_ERROR
+);
+
+ }
+
+ 
+boolean
+ flag = 
+captchaCache.validateCaptcha
+(
+
+user.getCaptchaId
+
+(), 
+
+user.getCaptchaCode
+
+());
+
+ if 
+(!flag){
+
+
+ throw new 
+
+BussinessException
+(
+
+ResponseCode.CAPTCHA_ERROR
+);
+
+ }
+
+ 
+LambdaQueryWrapper
+&lt;User&gt; 
+lambdaQueryWrapper
+ = new 
+LambdaQueryWrapper
+&lt;
+&gt;(
+);
+
+ 
+lambdaQueryWrapper.eq
+(
+User::
+
+getUsername
+, 
+
+user.getUsername
+
+());
+
+ 
+lambdaQueryWrapper.eq
+(
+User::
+
+getPassword
+, 
+
+user.getPassword
+
+());
+
+ User user1 = 
+userService.getOne
+(
+lambdaQueryWrapper
+);
+
+ if (user1 == 
+null){
+
+
+ throw new 
+
+BussinessException
+(
+
+ResponseCode.USERNAME_USERPWD_ERROR
+);
+
+ }
+
+ 
+StpUtil.login
+(user1.getId());
+
+ user1.setToken(
+StpUtil.getTokenValue
+());
+
+ return 
+R.data
+(user1);
+
+ }
+
+
+
+ @Operation(summary = "登出")
+
+ @PostMapping("/admin/logout")
+
+ @CrossOrigin
+
+ public R 
+logout(){
+
+
+ 
+StpUtil.logout
+();
+
+ return 
+
+R.success
+
+();
+
+ }
+
+}
+
+前端通过
+VUE+ElementUI
+框架实现，创建
+list.vue
+页面，进入后自动查询并渲染数据展示给用户，调用统一文件@import 
+url
+('../styles/
+style.less
+')进行界面渲染。使用
+ElLoading
+显示加载动画，完成后展示列表。管理员页面效果如图6-3所示
+
+
+
+图6-3 管理员页面功能展示
+
+其他模块类似实现：调用相应接口对数据进行CRUD；并模块通过
+ECharts
+渲染后端返回的JSON数据。以下展示部分功能界面效果（图6-4数据管理模块、图6-5日志查看界面）：
+
+
+
+图6-4 数据管理模块
+
+
+
+图6-5 日志查看界面
+
+
+用户功能模块的实现
+
+
+用户
+端核心
+功能模块包含数据采集、聚类分析、可视化展示个人信息管理等功能。本节以数据采集功能为例，说明具体实现过程：
+
+具体实现：
+
+首先在前端视图目录下创建
+UserIndex.vue
+作为用户端主页面，采用
+el
+-container布局搭建整体框架，包含顶部导航栏、左侧菜单、主内容区域以及底部页脚。主内容区域通过router-view实现页面动态加载，并使用
+el
+-card进行样式美化。
+
+随后在components目录下创建
+UserLeftMenu.vue
+左侧菜单组件，添加 “数据采集” 菜单选项，并配置路由跳转至/user/collection。页面切换采用路由
+懒
+加载方式实现，以提升系统加载效率。核心实现代码如下：
+
+ path: '/user',
+
+ name: '
+UserShell
+',
+
+ redirect: '/user/collection',
+
+ component: () =&gt; import('../views/
+UserIndex.vue
+'),
+
+ children: [
+
+ {
+
+ path: 'collection',
+
+ name: '
+UserDataCollection
+',
+
+ component: () =&gt; import('../views/user/
+DataCollection.vue
+'),
+
+为“数据采集”新建 
+DataCollection.vue
+ 页面；进入用户端时默认重定向到 collection。
+
+技术
+栈
+与框架：
+
+框架使用Vue3，语言使用TypeScript，构建通过Vite实现，路由使用Vue的Router功能，UI使用Element-Plus框架，图标通过调用Element图标库实现。页面效果如图6-6用户页面数据采集所示
+
+图6-6 用户页面数据采集
+
+
+
+KMeans
+聚类算法的实现
+
+
+具体实现：
+
+
+在前端views/user目录下新建
+ClusterAnalysis.vue
+页面，用于提供聚类参数设置、算法启动操作以及分析结果展示功能。后端依托
+SpringBoot
+框架构建接口服务，并集成
+KMeans
+算法完成数据处理，具体实现流程与核心代码如下：
+
+
+1. 前端路由配置（router/index.js）
+
+
+在用户端路由子节点中添加聚类分析路由，采用
+懒
+加载方式实现页面跳转，核心代码如下：
+
+{
+
+ path: '/user',
+
+ name: '
+UserShell
+',
+
+ redirect: '/user/collection',
+
+ component: () =&gt; import('../views/
+UserIndex.vue
+'),
+
+ children: [
+
+ // 已有数据采集路由
+
+ {
+
+ path: 'collection',
+
+ name: '
+UserDataCollection
+',
+
+ component: () =&gt; import('../views/user/
+DataCollection.vue
+'),
+
+ },
+
+ // 新增聚类分析路由
+
+ {
+
+ path: 'cluster',
+
+ name: '
+UserClusterAnalysis
+',
+
+ component: () =&gt; import('../views/user/
+ClusterAnalysis.vue
+'),
+
+ }
+
+ ]
+
+}
+
+
+实现步骤：第一步：从数据库中
+读取热词的
+热度值与关联商品数，构建二维特征向量，第二步：
+指定簇数
+K，
+KMeans
+初始化并迭代至收敛，第三步：输出样本
+簇
+标签，计算轮廓系数等，第四步：结果持久化，供可视化、数据管理查询。
+
+
+前端页面实现（
+DataCluster.vue
+）
+
+
+页面采用单面板布局：用户点击执行聚类后调用后POST/cluster/run进行
+KMeans
+（K=4）聚类，结果以战略类型（蓝海/红海/小众/死海）筛选下拉框、排序切换、可展开关联商品详情表格和分页的形式展示，同时支持清空历史数据，核心代码如下：
+
+
+&lt;!—
+执行聚类--&gt;
+
+async function 
+
+runCluster
+(
+) {
+
+ 
+running.value
+ = true
+
+ try {
+
+ const resp = await 
+
+clusterApi.run
+(
+)
+
+ const payload = 
+unwrapResponsePayload
+(resp)
+
+ if (payload &amp;&amp; (
+
+payload.code
+
+ === 200 || 
+
+payload.code
+
+ === '200')) {
+
+ const data = 
+payload.data
+ || {}
+
+ if (
+
+data.success
+
+) {
+
+ 
+ElMessage.success
+(
+data.message
+ || '聚类执行成功')
+
+ } else {
+
+ 
+ElMessage.error
+(
+data.message
+ || '聚类执行失败')
+
+ }
+
+ await 
+
+fetchResult
+(
+)
+
+ } else {
+
+ 
+ElMessage.error
+(
+payload?.msg
+ || '聚类执行失败')
+
+ }
+
+ } catch (e: any) {
+
+ 
+ElMessage.error
+('聚类执行失败: ' + (
+e?.message
+ || '网络错误'))
+
+ } finally {
+
+ 
+running.value
+ = false
+
+ }
+
+}
+
+
+&lt;!--
+获取聚类结果--&gt;
+
+async function 
+
+fetchResult
+(
+) {
+
+ 
+loadingResult.value
+ = true
+
+ try {
+
+ const resp = await 
+clusterApi.getResult
+()
+
+ const payload = 
+unwrapResponsePayload
+(resp)
+
+ if (payload &amp;&amp; (
+
+payload.code
+
+ === 200 || 
+
+payload.code
+
+ === '200')) {
+
+ const data = 
+payload.data
+
+
+ if (
+Array.isArray
+(data)) {
+
+ 
+clusterResultAllRows.value
+ = data as Record&lt;string, unknown
+&gt;[
+]
+
+ } else {
+
+ 
+clusterResultAllRows.value
+ = []
+
+ }
+
+ } else {
+
+ 
+clusterResultAllRows.value
+ = []
+
+ }
+
+ } catch (e: any) {
+
+ 
+console.error
+('获取聚类结果失败:', 
+e?.message
+)
+
+ 
+clusterResultAllRows.value
+ = []
+
+ } finally {
+
+ 
+loadingResult.value
+ = false
+
+ }
+
+}
+
+
+&lt;!--
+清空聚类--&gt;
+
+async function 
+
+clearCluster
+(
+) {
+
+ try {
+
+ await 
+ElMessageBox.confirm
+('确定要清空聚类结果吗？', '提示', {
+
+ 
+confirmButtonText
+: '确定', 
+cancelButtonText
+: '取消', type: 'warning'
+
+ })
+
+ const resp = await 
+clusterApi.clear
+()
+
+ const payload = 
+unwrapResponsePayload
+(resp)
+
+ if (payload &amp;&amp; (
+
+payload.code
+
+ === 200 || 
+
+payload.code
+
+ === '200')) {
+
+ 
+ElMessage.success
+('清空成功')
+
+ await 
+
+fetchResult
+(
+)
+
+ } else {
+
+ 
+ElMessage.error
+(
+payload?.msg
+ || '清空失败')
+
+ }
+
+ } catch (e: any) {
+
+ if (
+e !
+== 'cancel') {
+
+ 
+ElMessage.error
+('清空失败: ' + (
+e?.message
+ || '网络错误'))
+
+ }
+
+ }
+
+}
+
+
+&lt;!--
+聚类分布统计（按战略类型分组、计数、排序）--&gt;
+
+const 
+clusterDistribution
+ = 
+computed(
+() =&gt; {
+
+ const rows = 
+clusterResultAllRows.value
+
+
+ if 
+(!
+rows
+.length
+) {
+
+ return [] as Array
+&lt;{ 
+clusterId
+
+: number; label: string; count: number; percentage: 
+number }
+&gt;
+
+ }
+
+ const total = 
+
+rows.length
+
+
+
+ const acc = new Map&lt;number, 
+{ 
+clusterId
+
+: number; label: string; count: 
+number }
+&gt;()
+
+ for (const row of rows) {
+
+ const 
+cid
+ = 
+Number(
+row.clusterId
+
+ ?? 0)
+
+ const lab = 
+resolveClusterLabel
+(row)
+
+ const cur = 
+acc.get
+(
+cid
+)
+
+ if (cur) 
+{ 
+cur
+.count
+ += 
+1 }
+
+
+ else 
+{ 
+acc.set
+
+(
+cid
+, 
+{ 
+clusterId
+
+: 
+cid
+, label: lab, count: 
+1 }
+) }
+
+ }
+
+ return [...
+
+acc.values
+
+()]
+
+ 
+.map
+(item =&gt; ({
+
+ ...item,
+
+ percentage: 
+total ?
+ 
+Number(
+((
+
+item.count
+
+ / total) * 100
+).
+toFixed
+
+(1)
+) :
+ 0
+
+ }))
+
+ 
+.sort
+((a, b) =&gt; (STRATEGY_ORDER[
+
+a.label
+] ??
+ 99) - (STRATEGY_ORDER[
+
+b.label
+] ??
+ 99))
+
+})
+
+用户界面聚类分析功能页面效果展示如图6-7用户页面聚类分析所示：
+
+图6-7 用户页面聚类分析
+
+
+
+系统测试
+
+测试目的
+
+验证系统的功能完整性、性能指标、稳定性和易用性，确保系统满足毕业设计需求，能够有效处理电
+商热词
+与商品的关联分析。
+
+测试方法
+
+功能测试：主要用黑盒测试，这样可以保证无论内部怎么实现，只看输入输出对不对。设计了一些测试用例，覆盖全面：数据采集、聚类分析、可视化展示、用户管理等，所有功能模块都进行了测试，确保每个功能都能正常运行。
+
+性能测试：这个主要是模拟多用户同时发请求，看看接口响应的速度、系统吞吐量上限。主要是为了验证系统性能是否达标。
+
+兼容性测试：在Chrome、Firefox、Edge等主流浏览器，以及不同屏幕分辨率下，对前端页面进行测试，检查界面显示效果与操作流畅度。
+
+稳定性测试：让系统连续运行2小时，实时观察系统运行状态，排查是否出现崩溃、卡顿或内存泄漏等异常情况。
+
+测试内容
+
+数据采集：分别测试上传Excel/CSV
+文件文件
+采集及导入数据两种种方式，核查采集的数据是否准确存入数据库，无缺失、无错误。
+
+聚类分析：测试
+KMeans
+聚类算法的运行效果，对比不同数据聚类的效果，验证系统的聚类功能是否有效。
+
+可视化展示：测试柱状图、散点图、网络图的显示效果及交互功能，检查数据更新后图表是否同步刷新。
+
+用户管理：测试添加重复用户名时系统的错误提示功能，验证权限隔离效果，确保普通用户无法访问系统管理相关页面。
+
+测试分析
+
+测试结果显示，系统整体运行符合设计预期，具体分析如下：
+
+在功能层面：所有功能模块都按预期运行，没发现严重缺陷。性能层面：单用户操作时，页面加载时间小于2秒，对100条
+热词做
+聚类分析，耗时大概1秒。兼容性层面：在不同主流浏览器和各种分辨率下试了试，前端界面显示正常，操作没发现异常。兼容性良好。权限层面：管理员权限控制机制有效，普通用户无法进如系统管理页面，权限隔离效果达标。系统资源占用层面：系统资源占用处于合理范围，运行稳定。
+
+综上，系统整体运行稳定，完全达到预设设计目标。
+
+
+测试用例
+
+具体测试用例如表7-1所示：
+
+表7-1 测试用例表
+编号
+
+
+用例名称
+
+
+测试步骤
+
+
+期望结果
+
+
+实际结果
+
+001
+
+
+用户登录：正确账号密码
+
+
+1. 进入登录页面
+
+
+2. 输入正确的
+帐号
+及密码
+
+
+3. 点击登录或按回车键
+
+
+登陆成功，并跳转至登陆状态的首页
+
+
+正常
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+表7-1 测试用例表（续）
+编号
+
+
+用例名称
+
+
+测试步骤
+
+
+期望结果
+
+
+实际结果
+
+002
+
+
+用户登录：密码错误
+
+
+1. 进入登录页面
+
+
+2. 输入正确的
+帐号
+及错误的密码3. 点击登录或按回车
+
+
+提示用户名或密码错误
+
+
+正常
+
+003
+
+
+
+帐号
+为空
+
+
+1. 进入登录页面
+
+
+2. 仅输入密码
+
+
+3. 点击登录或按回车键
+
+
+提示输入用户名
+
+
+正常
+004
+
+
+密码为空
+
+
+1. 进入登录页面
+
+
+2. 仅输入
+帐号
+
+
+
+3. 点击登录或按回车键
+
+
+提示输入密码
+
+
+正常
+005
+
+
+
+帐号
+密码都为空
+
+
+1. 进入登录页面
+
+
+2. 点击登录
+
+
+提示输入用户名密码
+
+
+正常
+
+006
+
+
+密码错误
+
+
+1. 进入登录页面
+
+
+2. 输入正确的
+帐号
+和错误的密码3. 点击登录或按回车键
+
+
+提示密码错误
+
+
+正常
+007
+
+
+数据采集：Excel/CSV 导入
+
+
+1. 进入用户页面
+
+
+2. 点击导入Excel/CSV
+
+
+导入成功，数据批量入库
+
+
+正常
+008
+
+
+聚类分析：
+KMeans
+执行
+
+
+1. 进入聚类分析页
+
+
+2. 点击执行聚类
+
+
+聚类完成，结果展示
+
+
+正常
+009
+
+
+可视化展示：
+
+
+图表渲染
+
+
+1. 进入可视化页面
+
+
+2. 点击进入可视化页面，自动展示图表类型
+
+
+ 图片显示正常，图片动画正常
+
+
+正常
+010
+
+
+用户管理：修改密码
+
+
+1. 进入用户页面
+
+
+2. 点击进入个人中心，输入新旧密码
+
+
+修改成功，下次登录生效
+
+
+正常
+
+
+
+
+
+八、总结
+
+研究成果
+
+本文设计并实现了一套基于
+KMeans
+聚类算法的电
+商热词
+与商品关联分析系统，核心成果如下：
+
+系统集成
+KMeans
+算法：结合数据二维特征向量确定聚类数据，固定聚类K值为4；
+
+系统功能：完成了数据采集、聚类分析、可视化展示及个人信息管理等核心功能，实现了多模块协同工作；
+
+应用价值：系统可辅助中小电
+商快速
+完成市场洞察与运营决策，从理论分析来看，该系统有助于辅助商家定位蓝海市场、规避红海竞争，对提升运营效率具有积极作用”。
+
+存在问题
+
+系统在设计与实现过程中仍存在部分不足：首先，数据来源受限：
+当前仅
+支持用户
+手动上
+传数据，未实现
+自动爬取功能
+，数据获取效率有待提升；
+
+特征提取精度：热词数据与商品关联分析的
+匹配仍
+有优化空间，尚未引入BERT等
+预训练
+模型，语义理解的精准度可进一步提高；
+
+实时性不足：数据采集与分析均为定时/手动触发，未实现
+流处理
+与实时分析，难以满足高频更新的业务场景。
+
+未来展望
+
+未来可从三方面对系统进行扩展与完善：一是数据采集优化。打算引入网络爬虫技术，自动抓取电商平台
+的热词和
+商品数据。这样能减少人工操作成本；二是算法升级：融合BERT这种
+预训练
+模型来优化特征提取，
+提升热词跟
+商品的关联匹配度。BERT算法效果确实比传统
+KMeans
+聚类算法好，能进一步提高聚类和关联分析的准确性；三是系统迭代：开发Docker轻量化部署镜像，实现一键部署。这样中小商家用起来门槛低，不用折腾环境；引入Spark Streaming
+流处理
+技术，做数据实时分析和展示；最后再拓展一下功能：增加用户行为分析、智能推荐这些。还可以结合多模态数据（比如图片、文本），进一步提升系统的实用价值，覆盖更多应用场景。
+
+
+
+
+
+
+
+参考文献
+
+孔玫.大数据分析对电商信贷决策的影响[J].现代商业,2025,(22):
+143-146.DOI:10.14097/j.cnki
+.5392/2025.22.017.
+
+朱燕芳,耿晶晶,李琴.大数据驱动下跨境电商的运营变革与效能提升——以TikTok东南亚市场实战为例[J].商展经济,2025,(22):
+75-78.DOI:10.19995/j.cnki.CN
+10-1617/F7.2025.22.075.
+
+张恒,安波,
+张晋芳
+.基于Python的大数据专业人才招聘数据
+的爬取与
+分析[J].太原城市职业技术学院学报,2025,(10):
+76-78.DOI:10.16227/j.cnki.tycs
+.2025.0619.
+
+
+丁洪鹏
+,纪汝杰,赵成,等.基于Python的招聘
+数据爬取与
+可视化分析[J].电脑编程技巧与维护,2025,(08):
+103-105.DOI:10.16184/j.cnki.comprg
+.2025.08.017.
+
+万
+文桐,黄润才
+.基于Text2Vec＿AE＿
+KMeans
+
+的微博话题
+聚类分析方法[J].智能计算机与应用,2025,15(05):
+82-89.DOI:10.20169/j.issn
+.2095-2163.250511.
+
+
+马继巧
+.基于聚类算法的请假行为与成绩关联性分析研究[J].科学技术创新,2025,(06):97-100.
+
+曲照鑫.基于深度学习的商品推荐算法研究与软件开发[D].沈阳工业大学,2024.
+DOI:10.27322/d.cnki.gsgyu
+.2024.000991.
+
+阮光册,
+黄韵莹
+.融合Sentence-BERT和LDA的评论文本主题识别[J].现代情报,2023,43(05):46-53.
+
+刘连玉,
+刁
+雅静.基于k-means与
+CNN_BiLSTM
+的电商舆情分析模型[J].江苏科技大学学报（自然科学版）,2025,39(3):
+59-65.DOI:10.20061/j.issn
+.1673-4807.2025.03.010.
+
+
+Ni,Lei
+,etal."DesignofopticalimagesegmentationsystembasedonKMeansclusteringalgorithminsmartranch
+".ProceedingsofSPIE
+-TheInternationalSocietyforOpticalEngineering,13550.
+
+
+国网安徽省
+电力有限公司电力科学研究院,
+国网安徽省
+电力有限公司.
+基于热词检测
+的实时网络爬虫框架实现方法及系统:CN202411007084.1[P].2024-11-29.
+
+阮光册,黎心怡,廖紫伊.基于Sentence-BERT和时序分析的学者研究主题相似性测度[J].图书馆杂志,2025,44(8):
+98-108.DOI:10.13663/j.cnki.lj
+.2025.08.010.
+
+无锡市疾病预防控制中心.一种基于Sentence-BERT和
+KMeans
+模型的基因功能分类方法和装置:CN202411860425.X[P].2025-04-22.
+
+尹春勇,张小虎.基于Transformer和Text-CNN的日志异常检测[J].计算机工程与科学,2025,47(3):
+448-458.DOI:10.3969/j.issn
+.1007-130X.2025.03.007.
+
+郭晓晨.基于深度语义匹配的电商平台快速消费品推荐方法[J].兰州文理学院学报（自然科学版）,2025,39(5):40-45.
+
+丁麒翔.基于深度语义匹配模型的文档检索系统[D].北京:北京交通大学,2023.
+
+
+熊招辉
+.基于深度学习的文本语义匹配研究[D].四川:电子科技大学,2021.
+
+王琪.基于深度学习的长文本语义匹配方法研究[D].中国矿业大学,中国矿业大学(江苏),2024.
+
+
+

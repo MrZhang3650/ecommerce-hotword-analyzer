@@ -1,0 +1,19 @@
+# 本地/服务器一键启动前端静态站点（默认映射本机 8080 端口）
+# 构建前请设置后端 API 基地址（与 .env.production 中一致，需浏览器可访问）
+#
+# 示例（Windows Docker 访问本机后端）:
+#   set VITE_APP_API_URL=http://host.docker.internal:8080/hotwordinsight && docker compose up -d --build
+#
+# 示例（Linux 上后端在同机）:
+#   VITE_APP_API_URL=http://172.17.0.1:8080/hotwordinsight docker compose up -d --build
+
+services:
+  hotwordinsight-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_API_URL: ${VITE_APP_API_URL:-http://127.0.0.1:8080/hotwordinsight}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
